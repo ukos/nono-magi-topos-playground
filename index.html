@@ -243,7 +243,7 @@
     <p id="titleSaveNote"></p>
     <button id="startBtn" class="title-btn">はじめる</button>
     <button id="titleSfxBtn" class="title-btn">効果音: OFF</button>
-    <p class="version">MAGI topos v0.1.1</p>
+    <p class="version">MAGI topos v0.2.0</p>
   </div>
 </div>
 <header>
@@ -3493,6 +3493,29 @@ function playSfx(name, opt) {
 
 // --- 状態管理 ---
 const N = CARTRIDGE_CONFIG.gridSize;
+
+const SPRITE_IDS = ["anubias_nana", "aqua_soil", "bamboo_fence", "bamboo_spout", "bank_fern", "bank_fern__s1", "bank_fern__s2", "bank_fern__s3", "bank_fern__s4", "black_pine", "branch_driftwood", "carpet_hc", "clay_mound", "cosmetic_sand", "cryptocoryne", "driftwood_log", "dwarf_willow", "emergent_reed", "emergent_reed__s1", "emergent_reed__s2", "emergent_reed__s3", "emergent_reed__s4", "fallen_leaves", "fallen_maple", "filter_inflow", "floating_duckweed", "gravel_bed", "iris_clump", "iris_clump__s1", "iris_clump__s2", "iris_clump__s3", "iris_clump__s4", "java_fern", "lava_rock", "leaf_litter", "lily_outflow", "maple_sapling", "maple_sapling__s1", "maple_sapling__s2", "maple_sapling__s3", "maple_sapling__s4", "moss_ball", "moss_island", "moss_rock", "reclining_stone", "river_stone", "round_boulder", "seiryu_stone", "standing_stone", "stem_rotala", "stepping_stone", "stone_lantern", "submerged_hornwort", "tsukubai_basin", "vallisneria", "white_gravel"];
+const SPRITE_IMGS = {};
+function loadSprites() {
+  SPRITE_IDS.forEach((sid) => {
+    const im = new Image();
+    im.onload = () => { renderPalette(); render(); };
+    im.src = "assets/sprites/" + sid + ".png";
+    SPRITE_IMGS[sid] = im;
+  });
+}
+function spriteFor(id, age) {
+  const stageIds = [1, 2, 3, 4].map((n) => id + "__s" + n).filter((s) => SPRITE_IMGS[s]);
+  if (stageIds.length) {
+    const idx = age < 12 ? 0 : age < 36 ? 1 : age < 72 ? 2 : 3;
+    const im = SPRITE_IMGS[stageIds[Math.min(idx, stageIds.length - 1)]];
+    if (im && im.complete && im.naturalWidth > 0) return im;
+  }
+  const im = SPRITE_IMGS[id];
+  return im && im.complete && im.naturalWidth > 0 ? im : null;
+}
+loadSprites();
+
 let currentCartridge = "biotope-v1";
 let currentTool = "place";
 let selectedMaterial = null;
@@ -3846,7 +3869,15 @@ function drawSample(canvasEl, id) {
   g.closePath();
   g.fillStyle = top; g.fill();
   g.strokeStyle = "rgba(0,0,0,0.25)"; g.stroke();
-  drawObjectGlyph(g, id, w / 2, h - 8, 0.72);
+  const spr = spriteFor(id, 48);
+  if (spr) {
+    const sc = Math.min((w - 10) / spr.naturalWidth, (h - 12) / spr.naturalHeight);
+    const gw = spr.naturalWidth * sc;
+    const gh = spr.naturalHeight * sc;
+    g.drawImage(spr, (w - gw) / 2, h - 4 - gh, gw, gh);
+  } else {
+    drawObjectGlyph(g, id, w / 2, h - 8, 0.72);
+  }
 }
 
 function render() {
@@ -3931,7 +3962,14 @@ function render() {
         ctx.ellipse(sx, sy + 3, 15, 7, 0, 0, Math.PI * 2);
         ctx.fill();
         const growthScale = 0.82 + Math.min(0.38, cell.age / 90);
-        drawObjectGlyph(ctx, cell.obj, sx, sy + 4, growthScale);
+        const spr = spriteFor(cell.obj, cell.age);
+        if (spr) {
+          const gh = 50 * growthScale;
+          const gw = gh * (spr.naturalWidth / spr.naturalHeight);
+          ctx.drawImage(spr, sx - gw / 2, sy + 7 - gh, gw, gh);
+        } else {
+          drawObjectGlyph(ctx, cell.obj, sx, sy + 4, growthScale);
+        }
       }
     }
   }
