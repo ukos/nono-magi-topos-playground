@@ -1,0 +1,686 @@
+{
+ "sprites": {
+  "moss_rock": {
+   "file": "moss_rock.png",
+   "source_sheet": "magi-topos-catalog-vol1-biotope-magenta.jpg",
+   "w": 268,
+   "h": 153,
+   "cell": [
+    35,
+    555,
+    340,
+    722
+   ]
+  },
+  "river_stone": {
+   "file": "river_stone.png",
+   "source_sheet": "magi-topos-catalog-vol1-biotope-magenta.jpg",
+   "w": 154,
+   "h": 105,
+   "cell": [
+    345,
+    560,
+    535,
+    722
+   ]
+  },
+  "driftwood_log": {
+   "file": "driftwood_log.png",
+   "source_sheet": "magi-topos-catalog-vol1-biotope-magenta.jpg",
+   "w": 196,
+   "h": 138,
+   "cell": [
+    530,
+    555,
+    750,
+    722
+   ]
+  },
+  "stepping_stone": {
+   "file": "stepping_stone.png",
+   "source_sheet": "magi-topos-catalog-vol1-biotope-magenta.jpg",
+   "w": 164,
+   "h": 127,
+   "cell": [
+    750,
+    555,
+    950,
+    722
+   ]
+  },
+  "bamboo_spout": {
+   "file": "bamboo_spout.png",
+   "source_sheet": "magi-topos-catalog-vol1-biotope-magenta.jpg",
+   "w": 141,
+   "h": 157,
+   "cell": [
+    950,
+    545,
+    1145,
+    722
+   ]
+  },
+  "emergent_reed": {
+   "file": "emergent_reed.png",
+   "source_sheet": "magi-topos-catalog-vol1-biotope-magenta.jpg",
+   "w": 173,
+   "h": 171,
+   "cell": [
+    40,
+    845,
+    340,
+    1024
+   ]
+  },
+  "iris_clump": {
+   "file": "iris_clump.png",
+   "source_sheet": "magi-topos-catalog-vol1-biotope-magenta.jpg",
+   "w": 172,
+   "h": 166,
+   "cell": [
+    340,
+    845,
+    560,
+    1024
+   ]
+  },
+  "bank_fern": {
+   "file": "bank_fern.png",
+   "source_sheet": "magi-topos-catalog-vol1-biotope-magenta.jpg",
+   "w": 189,
+   "h": 133,
+   "cell": [
+    40,
+    1085,
+    375,
+    1232
+   ]
+  },
+  "dwarf_willow": {
+   "file": "dwarf_willow.png",
+   "source_sheet": "magi-topos-catalog-vol1-biotope-magenta.jpg",
+   "w": 179,
+   "h": 145,
+   "cell": [
+    370,
+    1080,
+    580,
+    1232
+   ]
+  },
+  "fallen_leaves": {
+   "file": "fallen_leaves.png",
+   "source_sheet": "magi-topos-catalog-vol1-biotope-magenta.jpg",
+   "w": 202,
+   "h": 108,
+   "cell": [
+    640,
+    1090,
+    900,
+    1232
+   ]
+  },
+  "clay_mound": {
+   "file": "clay_mound.png",
+   "source_sheet": "magi-topos-catalog-vol1-biotope-magenta.jpg",
+   "w": 314,
+   "h": 193,
+   "cell": [
+    440,
+    180,
+    800,
+    420
+   ]
+  },
+  "gravel_bed": {
+   "file": "gravel_bed.png",
+   "source_sheet": "magi-topos-catalog-vol1-biotope-magenta.jpg",
+   "w": 314,
+   "h": 193,
+   "cell": [
+    790,
+    180,
+    1145,
+    420
+   ]
+  },
+  "submerged_hornwort": {
+   "file": "submerged_hornwort.png",
+   "source_sheet": "magi-topos-catalog-expanded-future.jpg",
+   "w": 132,
+   "h": 108,
+   "cell": [
+    585,
+    148,
+    770,
+    256
+   ]
+  },
+  "floating_duckweed": {
+   "file": "floating_duckweed.png",
+   "source_sheet": "magi-topos-catalog-expanded-future.jpg",
+   "w": 162,
+   "h": 88,
+   "cell": [
+    775,
+    160,
+    945,
+    256
+   ]
+  },
+  "branch_driftwood": {
+   "file": "branch_driftwood.png",
+   "source_sheet": "magi-topos-catalog-expanded-future.jpg",
+   "w": 147,
+   "h": 101,
+   "cell": [
+    45,
+    498,
+    215,
+    600
+   ]
+  },
+  "stem_rotala": {
+   "file": "stem_rotala.png",
+   "source_sheet": "magi-topos-catalog-expanded-future.jpg",
+   "w": 130,
+   "h": 102,
+   "cell": [
+    605,
+    498,
+    750,
+    600
+   ]
+  },
+  "vallisneria": {
+   "file": "vallisneria.png",
+   "source_sheet": "magi-topos-catalog-expanded-future.jpg",
+   "w": 130,
+   "h": 102,
+   "cell": [
+    795,
+    498,
+    945,
+    600
+   ]
+  },
+  "carpet_hc": {
+   "file": "carpet_hc.png",
+   "source_sheet": "magi-topos-catalog-expanded-future.jpg",
+   "w": 166,
+   "h": 90,
+   "cell": [
+    950,
+    498,
+    1130,
+    600
+   ]
+  },
+  "cryptocoryne": {
+   "file": "cryptocoryne.png",
+   "source_sheet": "magi-topos-catalog-expanded-future.jpg",
+   "w": 148,
+   "h": 98,
+   "cell": [
+    45,
+    655,
+    215,
+    755
+   ]
+  },
+  "anubias_nana": {
+   "file": "anubias_nana.png",
+   "source_sheet": "magi-topos-catalog-expanded-future.jpg",
+   "w": 121,
+   "h": 97,
+   "cell": [
+    240,
+    655,
+    380,
+    755
+   ]
+  },
+  "cosmetic_sand": {
+   "file": "cosmetic_sand.png",
+   "source_sheet": "magi-topos-catalog-expanded-future.jpg",
+   "w": 166,
+   "h": 93,
+   "cell": [
+    405,
+    655,
+    585,
+    755
+   ]
+  },
+  "filter_inflow": {
+   "file": "filter_inflow.png",
+   "source_sheet": "magi-topos-catalog-expanded-future.jpg",
+   "w": 72,
+   "h": 98,
+   "cell": [
+    615,
+    655,
+    700,
+    755
+   ]
+  },
+  "lily_outflow": {
+   "file": "lily_outflow.png",
+   "source_sheet": "magi-topos-catalog-expanded-future.jpg",
+   "w": 90,
+   "h": 94,
+   "cell": [
+    725,
+    655,
+    825,
+    755
+   ]
+  },
+  "lava_rock": {
+   "file": "lava_rock.png",
+   "source_sheet": "magi-topos-sprites-rocks.jpg",
+   "w": 228,
+   "h": 175,
+   "cell": [
+    300,
+    330,
+    590,
+    530
+   ]
+  },
+  "seiryu_stone": {
+   "file": "seiryu_stone.png",
+   "source_sheet": "magi-topos-sprites-rocks.jpg",
+   "w": 232,
+   "h": 182,
+   "cell": [
+    590,
+    330,
+    880,
+    530
+   ]
+  },
+  "aqua_soil": {
+   "file": "aqua_soil.png",
+   "source_sheet": "magi-topos-sprites-tool-decals.jpg",
+   "w": 290,
+   "h": 141,
+   "cell": [
+    330,
+    200,
+    620,
+    390
+   ]
+  },
+  "leaf_litter": {
+   "file": "leaf_litter.png",
+   "source_sheet": "magi-topos-sprites-growth-stages.jpg",
+   "w": 190,
+   "h": 96,
+   "cell": [
+    40,
+    700,
+    280,
+    830
+   ]
+  },
+  "java_fern": {
+   "file": "java_fern.png",
+   "source_sheet": "magi-topos-sprites-plants-mix.jpg",
+   "w": 181,
+   "h": 191,
+   "cell": [
+    60,
+    620,
+    320,
+    840
+   ]
+  },
+  "standing_stone": {
+   "file": "standing_stone.png",
+   "source_sheet": "magi-topos-sprites-zen-objects.jpg",
+   "w": 178,
+   "h": 300,
+   "cell": [
+    60,
+    60,
+    320,
+    400
+   ]
+  },
+  "reclining_stone": {
+   "file": "reclining_stone.png",
+   "source_sheet": "magi-topos-sprites-zen-objects.jpg",
+   "w": 320,
+   "h": 180,
+   "cell": [
+    340,
+    250,
+    660,
+    430
+   ]
+  },
+  "stone_lantern": {
+   "file": "stone_lantern.png",
+   "source_sheet": "magi-topos-sprites-zen-objects.jpg",
+   "w": 160,
+   "h": 344,
+   "cell": [
+    640,
+    80,
+    800,
+    430
+   ]
+  },
+  "bamboo_fence": {
+   "file": "bamboo_fence.png",
+   "source_sheet": "magi-topos-sprites-zen-objects.jpg",
+   "w": 214,
+   "h": 343,
+   "cell": [
+    870,
+    80,
+    1090,
+    440
+   ]
+  },
+  "tsukubai_basin": {
+   "file": "tsukubai_basin.png",
+   "source_sheet": "magi-topos-sprites-zen-objects.jpg",
+   "w": 245,
+   "h": 248,
+   "cell": [
+    20,
+    500,
+    330,
+    790
+   ]
+  },
+  "moss_island": {
+   "file": "moss_island.png",
+   "source_sheet": "magi-topos-sprites-zen-objects.jpg",
+   "w": 279,
+   "h": 144,
+   "cell": [
+    330,
+    580,
+    640,
+    760
+   ]
+  },
+  "moss_ball": {
+   "file": "moss_ball.png",
+   "source_sheet": "magi-topos-sprites-zen-objects.jpg",
+   "w": 161,
+   "h": 154,
+   "cell": [
+    640,
+    560,
+    810,
+    760
+   ]
+  },
+  "black_pine": {
+   "file": "black_pine.png",
+   "source_sheet": "magi-topos-sprites-zen-objects.jpg",
+   "w": 285,
+   "h": 287,
+   "cell": [
+    840,
+    460,
+    1140,
+    780
+   ]
+  },
+  "round_boulder": {
+   "file": "round_boulder.png",
+   "source_sheet": "magi-topos-sprites-rocks.jpg",
+   "w": 214,
+   "h": 180,
+   "cell": [
+    20,
+    50,
+    300,
+    270
+   ]
+  },
+  "white_gravel": {
+   "file": "white_gravel.png",
+   "source_sheet": "magi-topos-catalog-expanded-future.jpg",
+   "w": 165,
+   "h": 97,
+   "cell": [
+    950,
+    858,
+    1132,
+    968
+   ]
+  },
+  "maple_sapling": {
+   "file": "maple_sapling.png",
+   "source_sheet": "magi-topos-sprites-mixed-e.jpg",
+   "w": 201,
+   "h": 255,
+   "cell": [
+    360,
+    450,
+    590,
+    780
+   ]
+  },
+  "fallen_maple": {
+   "file": "fallen_maple.png",
+   "source_sheet": "magi-topos-catalog-expanded-future.jpg",
+   "w": 113,
+   "h": 70,
+   "cell": [
+    815,
+    1025,
+    960,
+    1105
+   ]
+  },
+  "iris_clump__s1": {
+   "file": "iris_clump__s1.png",
+   "source_sheet": "magi-topos-sprites-growth-iris-maple.jpg",
+   "w": 118,
+   "h": 105,
+   "cell": [
+    60,
+    110,
+    330,
+    340
+   ]
+  },
+  "iris_clump__s2": {
+   "file": "iris_clump__s2.png",
+   "source_sheet": "magi-topos-sprites-growth-iris-maple.jpg",
+   "w": 132,
+   "h": 167,
+   "cell": [
+    330,
+    110,
+    600,
+    340
+   ]
+  },
+  "iris_clump__s3": {
+   "file": "iris_clump__s3.png",
+   "source_sheet": "magi-topos-sprites-growth-iris-maple.jpg",
+   "w": 181,
+   "h": 192,
+   "cell": [
+    600,
+    110,
+    860,
+    340
+   ]
+  },
+  "iris_clump__s4": {
+   "file": "iris_clump__s4.png",
+   "source_sheet": "magi-topos-sprites-growth-iris-maple.jpg",
+   "w": 238,
+   "h": 206,
+   "cell": [
+    860,
+    110,
+    1150,
+    340
+   ]
+  },
+  "emergent_reed__s1": {
+   "file": "emergent_reed__s1.png",
+   "source_sheet": "magi-topos-sprites-growth-reed-lotus.jpg",
+   "w": 150,
+   "h": 138,
+   "cell": [
+    80,
+    70,
+    300,
+    370
+   ]
+  },
+  "emergent_reed__s2": {
+   "file": "emergent_reed__s2.png",
+   "source_sheet": "magi-topos-sprites-growth-reed-lotus.jpg",
+   "w": 148,
+   "h": 186,
+   "cell": [
+    310,
+    70,
+    520,
+    370
+   ]
+  },
+  "emergent_reed__s3": {
+   "file": "emergent_reed__s3.png",
+   "source_sheet": "magi-topos-sprites-growth-reed-lotus.jpg",
+   "w": 181,
+   "h": 252,
+   "cell": [
+    560,
+    70,
+    790,
+    370
+   ]
+  },
+  "emergent_reed__s4": {
+   "file": "emergent_reed__s4.png",
+   "source_sheet": "magi-topos-sprites-growth-reed-lotus.jpg",
+   "w": 230,
+   "h": 289,
+   "cell": [
+    800,
+    70,
+    1140,
+    370
+   ]
+  },
+  "bank_fern__s1": {
+   "file": "bank_fern__s1.png",
+   "source_sheet": "magi-topos-sprites-growth-stages.jpg",
+   "w": 105,
+   "h": 110,
+   "cell": [
+    80,
+    450,
+    230,
+    650
+   ]
+  },
+  "bank_fern__s2": {
+   "file": "bank_fern__s2.png",
+   "source_sheet": "magi-topos-sprites-growth-stages.jpg",
+   "w": 116,
+   "h": 161,
+   "cell": [
+    280,
+    450,
+    430,
+    650
+   ]
+  },
+  "bank_fern__s3": {
+   "file": "bank_fern__s3.png",
+   "source_sheet": "magi-topos-sprites-growth-stages.jpg",
+   "w": 261,
+   "h": 199,
+   "cell": [
+    460,
+    450,
+    760,
+    650
+   ]
+  },
+  "bank_fern__s4": {
+   "file": "bank_fern__s4.png",
+   "source_sheet": "magi-topos-sprites-growth-stages.jpg",
+   "w": 322,
+   "h": 200,
+   "cell": [
+    750,
+    450,
+    1140,
+    650
+   ]
+  },
+  "maple_sapling__s1": {
+   "file": "maple_sapling__s1.png",
+   "source_sheet": "magi-topos-sprites-growth-stages.jpg",
+   "w": 98,
+   "h": 84,
+   "cell": [
+    80,
+    80,
+    230,
+    390
+   ]
+  },
+  "maple_sapling__s2": {
+   "file": "maple_sapling__s2.png",
+   "source_sheet": "magi-topos-sprites-growth-stages.jpg",
+   "w": 137,
+   "h": 181,
+   "cell": [
+    280,
+    80,
+    430,
+    390
+   ]
+  },
+  "maple_sapling__s3": {
+   "file": "maple_sapling__s3.png",
+   "source_sheet": "magi-topos-sprites-growth-stages.jpg",
+   "w": 223,
+   "h": 288,
+   "cell": [
+    520,
+    80,
+    770,
+    390
+   ]
+  },
+  "maple_sapling__s4": {
+   "file": "maple_sapling__s4.png",
+   "source_sheet": "magi-topos-sprites-growth-stages.jpg",
+   "w": 300,
+   "h": 328,
+   "cell": [
+    820,
+    30,
+    1120,
+    390
+   ]
+  }
+ },
+ "missing": [],
+ "notes": {
+  "java_fern": "STAND-IN: no java fern (Microsorum) art exists in any supplied sheet. Substituted with the kelp (昆布) sprite from magi-topos-sprites-plants-mix.jpg — wavy green ribbon leaves, visually close to java fern foliage.",
+  "aqua_soil": "No labelled aqua-soil art in the catalogs; used the soil-mound (盛り土) decal from magi-topos-sprites-tool-decals.jpg.",
+  "leaf_litter": "Used the fallen-leaf pile from magi-topos-sprites-growth-stages.jpg (no labelled magic-leaf art in the catalogs).",
+  "submerged_hornwort": "Loose-plant version from the expanded catalog (not the water-cube version in the Vol.1 catalog); includes the art's soft blue water-glow ellipse.",
+  "floating_duckweed": "Loose version from the expanded catalog (not the water-cube version); includes the art's soft water-glow ellipse.",
+  "stem_rotala": "Colour is faithful to the source art: this rotala is drawn pink/red.",
+  "_general": "Water-ripple/glow shading under several biotope items is part of the source art and retains a slight lavender tint."
+ }
+}
