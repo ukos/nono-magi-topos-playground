@@ -273,7 +273,7 @@
     <p id="titleSaveNote"></p>
     <button id="startBtn" class="title-btn">はじめる</button>
     <button id="titleSfxBtn" class="title-btn">効果音: OFF</button>
-    <p class="version">MAGI topos v0.5.0</p>
+    <p class="version">MAGI topos v0.5.1</p>
   </div>
 </div>
 <header>
@@ -299,6 +299,7 @@
 <div class="cartridge-bar">
   <div class="util-actions">
     <button id="rotateBtn" title="90度回転">回転 90°</button>
+    <button id="viewResetBtn" title="盤面全体を表示">全体表示</button>
     <button id="undoBtn" title="1手戻す">戻す (0)</button>
     <button id="step12Btn" title="12時間進める">+12h</button>
     <button id="step72Btn" title="上限72時間進める">+72h</button>
@@ -4450,10 +4451,11 @@ canvas.addEventListener("wheel", (e) => {
   clampView();
   render();
 }, { passive: false });
-canvas.addEventListener("dblclick", () => {
+document.getElementById("viewResetBtn").onclick = () => {
   resetView();
   render();
-});
+  playSfx("ui");
+};
 
 document.querySelectorAll("#toolTabs button").forEach((b) => {
   b.onclick = () => {
