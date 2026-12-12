@@ -243,7 +243,7 @@
     <p id="titleSaveNote"></p>
     <button id="startBtn" class="title-btn">はじめる</button>
     <button id="titleSfxBtn" class="title-btn">効果音: OFF</button>
-    <p class="version">MAGI topos v0.2.0</p>
+    <p class="version">MAGI topos v0.3.0</p>
   </div>
 </div>
 <header>
@@ -3516,6 +3516,33 @@ function spriteFor(id, age) {
 }
 loadSprites();
 
+const TILE_IDS = ["tile_grass", "tile_gravel", "tile_moss", "tile_mud", "tile_rake_circle", "tile_rake_grid", "tile_rake_straight", "tile_rake_wave", "tile_sand", "tile_soil", "tile_water_deep", "tile_water_ripple", "tile_water_shallow"];
+const TILE_IMGS = {};
+function loadTiles() {
+  TILE_IDS.forEach((tid) => {
+    const im = new Image();
+    im.onload = () => { render(); };
+    im.src = "assets/tiles/" + tid + ".png";
+    TILE_IMGS[tid] = im;
+  });
+}
+function tileTextureFor(cell) {
+  let name = null;
+  if (currentCartridge === "biotope-v1") {
+    name = cell.w >= 2 ? "tile_water_deep" : cell.w === 1 ? "tile_water_shallow" : cell.h >= 2 ? "tile_grass" : "tile_soil";
+  } else if (currentCartridge === "aquarium-v1") {
+    name = cell.h >= 1 ? "tile_mud" : "tile_sand";
+  } else if (currentCartridge === "zen-v1") {
+    if (cell.h >= 1) name = "tile_gravel";
+    else if (cell.rake >= 0) name = ["tile_rake_straight", "tile_rake_wave", "tile_rake_circle", "tile_rake_grid"][cell.rake % 4];
+    else name = "tile_gravel";
+  }
+  if (!name) return null;
+  const im = TILE_IMGS[name];
+  return im && im.complete && im.naturalWidth > 0 ? im : null;
+}
+loadTiles();
+
 let currentCartridge = "biotope-v1";
 let currentTool = "place";
 let selectedMaterial = null;
@@ -3936,10 +3963,24 @@ function render() {
       } else if (currentCartridge === "zen-v1") {
         topColor = cell.h >= 1 ? "#8b8577" : "#cfc9ba";
       }
-      drawDiamond(sx, sy, TILE_W, TILE_H, topColor, "rgba(0,0,0,0.22)");
+      const tileImg = tileTextureFor(cell);
+      if (tileImg) {
+        ctx.drawImage(tileImg, sx - TILE_W / 2, sy - TILE_H / 2, TILE_W, TILE_H);
+        ctx.strokeStyle = "rgba(0,0,0,0.22)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy - TILE_H / 2);
+        ctx.lineTo(sx + TILE_W / 2, sy);
+        ctx.lineTo(sx, sy + TILE_H / 2);
+        ctx.lineTo(sx - TILE_W / 2, sy);
+        ctx.closePath();
+        ctx.stroke();
+      } else {
+        drawDiamond(sx, sy, TILE_W, TILE_H, topColor, "rgba(0,0,0,0.22)");
+      }
 
       // 禅の庭の砂紋ライン
-      if (currentCartridge === "zen-v1" && cell.rake >= 0 && !cell.obj) {
+      if (currentCartridge === "zen-v1" && cell.rake >= 0 && !cell.obj && !tileImg) {
         ctx.strokeStyle = "rgba(95,90,78,0.45)";
         ctx.lineWidth = 1;
         for (let k = -1; k <= 1; k++) {
@@ -3972,6 +4013,12 @@ function render() {
         }
       }
     }
+  }
+
+  // 水槽の水の色味（タイルとオブジェクトの上から薄く被せる）
+  if (currentCartridge === "aquarium-v1") {
+    ctx.fillStyle = "rgba(38, 92, 122, 0.16)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
   }
 
   // 水槽ガラス面のうっすら苔表現
