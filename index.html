@@ -246,6 +246,12 @@
   .magi-lamps .lamp, .side-col > * { flex: 1 1 0; }
   .side-col > .info-line { display: flex; align-items: center; }
   .lamp, .side-col > button { min-height: 38px; }
+  .item-info { display: flex; gap: 12px; align-items: center; margin: 12px 18px 20px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; }
+  .item-info canvas { background: #101210; border: 1px solid var(--border); border-radius: 8px; flex: 0 0 auto; }
+  .item-info-text { min-width: 0; }
+  .item-info-name { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .item-info-desc { margin: 0; font-size: 12.5px; line-height: 1.55; }
+  .item-info-meta { margin-top: 5px; font-size: 11px; color: var(--muted); }
   .hint-overlay { position: fixed; inset: 0; background: rgba(6, 8, 6, 0.66); display: flex; align-items: center; justify-content: center; z-index: 30; padding: 20px; }
   .hint-overlay[hidden] { display: none; }
   .hint-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; width: 100%; max-width: 520px; max-height: 80dvh; overflow-y: auto; padding: 16px 18px; }
@@ -293,7 +299,7 @@
     <p id="titleSaveNote"></p>
     <button id="startBtn" class="title-btn">はじめる</button>
     <button id="titleSfxBtn" class="title-btn">効果音: OFF</button>
-    <p class="version">MAGI topos v0.6.0</p>
+    <p class="version">MAGI topos v0.7.0</p>
   </div>
 </div>
 <header>
@@ -347,6 +353,14 @@
   </div>
   <div class="palette" id="materialPalette"></div>
 </footer>
+<section id="itemInfo" class="item-info">
+  <canvas id="itemInfoCanvas" width="112" height="88"></canvas>
+  <div class="item-info-text">
+    <div id="itemInfoName" class="item-info-name">—</div>
+    <p id="itemInfoDesc" class="item-info-desc"></p>
+    <div id="itemInfoMeta" class="item-info-meta"></div>
+  </div>
+</section>
 
 <div id="toast" class="toast"></div>
 
@@ -4341,6 +4355,61 @@ function renderPalette() {
     };
     pal.appendChild(b);
   }
+  updateItemInfo();
+}
+
+const DESCRIPTIONS = {
+  moss_rock: "苔むした岩。水際の湿度を保ち、小さな生き物の隠れ家になります。",
+  river_stone: "川の流れで丸くなった石。岸辺や浅瀬の表情を作ります。",
+  emergent_reed: "水面から茎を伸ばす植物。岸辺の目隠しと、生き物の産卵場所になります。",
+  iris_clump: "水辺に咲く紫の花。庭に季節の彩りを添えます。",
+  submerged_hornwort: "水中に茂る草。酸素を出し、稚魚の隠れ家になります。",
+  floating_duckweed: "水面に浮かぶ小さな葉。強い日差しを和らげます。",
+  driftwood_log: "水に浸かり朽ちかけた木。微生物の住処になります。",
+  fallen_leaves: "底に沈んだ落ち葉。分解されて、底の生き物の餌になります。",
+  stepping_stone: "庭を渡るための石。景色の区切りを作ります。",
+  bank_fern: "日陰を好むシダ。湿った岸辺に、涼しげな茂みを作ります。",
+  dwarf_willow: "小さくまとまる柳。水辺に柔らかな影を落とします。",
+  clay_mound: "盛り土用の粘土。地面を高くし、陸と水の割合を変えます。",
+  gravel_bed: "掘って作る浅い水底。浅瀬を広げ、日光の届く場所を増やします。",
+  bamboo_spout: "水を注ぐ竹の筧（かけひ）。流れと音を庭に持ち込みます。",
+  branch_driftwood: "枝分かれした流木。水槽の骨格になり、魚の隠れ家になります。",
+  lava_rock: "穴の多い軽い石。ろ過バクテリアの住処にもなります。",
+  seiryu_stone: "青みを帯びた硬い石。山景のような景色を作ります。",
+  stem_rotala: "赤く色づく有茎草。光に向かって伸びます。",
+  vallisneria: "細長い葉が水流に揺れる草。後景のカーテンになります。",
+  carpet_hc: "底床を覆う小さな葉。前景の芝生を作ります。",
+  cryptocoryne: "陰に強い葉の茂み。中景の落ち着きを作ります。",
+  java_fern: "流木や石に活着するシダ。育てやすい中景の草です。",
+  anubias_nana: "厚い葉の小型種。石や流木に付けて使います。",
+  cosmetic_sand: "明るい色の底砂。掘って敷き分けると、景色が締まります。",
+  aqua_soil: "栄養のある用土。盛って起伏を作り、水草の根を支えます。",
+  leaf_litter: "底に沈めた枯葉。水に色を付け、落ち着いた雰囲気を作ります。",
+  filter_inflow: "ろ過水の入口。水流の起点になります。",
+  lily_outflow: "排水用のパイプ。水面を静かに保ちます。",
+  standing_stone: "縦に立てる主石。庭の背骨になります。",
+  reclining_stone: "横に伏せる石。安定感と、水平の線を作ります。",
+  round_boulder: "角の取れた丸い石。景色を和らげます。",
+  moss_island: "盛った土に苔をのせた島。緑の起伏を作ります。",
+  moss_ball: "丸くまとめた苔。点景として置きます。",
+  white_gravel: "白い砂利の面。掘って敷き、砂紋の下地にします。",
+  bamboo_fence: "低い竹の仕切り。庭の境界と奥行きを作ります。",
+  tsukubai_basin: "水をたたえた石鉢。静けさの中心になります。",
+  stone_lantern: "石の灯籠。夕景の主役になる点景です。",
+  maple_sapling: "秋に色づく若木。季節の移ろいを見せます。",
+  black_pine: "庭の顔になる松。年月とともに風格が出ます。",
+  fallen_maple: "地に散った紅葉。晩秋の一瞬を留めます。",
+};
+const TOOL_LABELS = { place: "植える・置く", raise: "盛る", dig: "掘る・砂紋" };
+function updateItemInfo() {
+  const spec = CARTRIDGE_CONFIG.cartridges[currentCartridge];
+  const m = spec.materials.find((x) => x.id === selectedMaterial) || spec.materials[0];
+  if (!m) return;
+  document.getElementById("itemInfoName").textContent = m.name;
+  document.getElementById("itemInfoDesc").textContent = DESCRIPTIONS[m.id] || "";
+  document.getElementById("itemInfoMeta").textContent =
+    `配置: ${TOOL_LABELS[m.tool] || ""}` + (m.native ? " ／ 在来種" : "");
+  drawSample(document.getElementById("itemInfoCanvas"), m.id);
 }
 
 function syncToolButtons() {
