@@ -39,7 +39,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 10px 14px;
+    padding: 8px 10px;
     background: var(--panel);
     border-bottom: 1px solid var(--border);
   }
@@ -98,7 +98,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 8px 14px;
+    padding: 6px 10px;
     background: var(--panel);
     border-bottom: 1px solid var(--border);
     flex-wrap: wrap;
@@ -144,15 +144,15 @@
   .hint { color: var(--hold); font-weight: 600; }
 
   main {
-    flex: 1;
+    flex: 0 0 auto;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    padding: 10px;
+    padding: 6px 4px 2px;
     position: relative;
   }
-  canvas {
-    width: min(94vw, 720px);
+  #board {
+    width: min(97vw, 780px);
     height: auto;
     aspect-ratio: 16 / 10;
     background: #101210;
@@ -163,7 +163,7 @@
   }
 
   footer {
-    padding: 10px 14px 14px;
+    padding: 8px 10px 10px;
     background: var(--panel);
     border-top: 1px solid var(--border);
     display: flex;
@@ -186,7 +186,17 @@
   .palette button {
     white-space: nowrap;
     font-size: 11px;
-    padding: 5px 9px;
+    padding: 4px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .palette canvas.sample {
+    width: 56px;
+    height: 44px;
+    display: block;
+    pointer-events: none;
   }
   .toast {
     position: fixed;
@@ -233,7 +243,7 @@
     <p id="titleSaveNote"></p>
     <button id="startBtn" class="title-btn">はじめる</button>
     <button id="titleSfxBtn" class="title-btn">効果音: OFF</button>
-    <p class="version">MAGI topos v0.1.0</p>
+    <p class="version">MAGI topos v0.1.1</p>
   </div>
 </div>
 <header>
@@ -3580,10 +3590,10 @@ function pushUndo() {
 // --- 座標変換 (90度スナップ回転対応クォータービュー) ---
 const canvas = document.getElementById("board");
 const ctx = canvas.getContext("2d");
-const TILE_W = 54;
-const TILE_H = 27;
+const TILE_W = 72;
+const TILE_H = 36;
 const ORIGIN_X = canvas.width / 2;
-const ORIGIN_Y = 148;
+const ORIGIN_Y = 96;
 
 function worldToView(x, y) {
   if (viewRot === 0) return [x, y];
@@ -3615,7 +3625,7 @@ function pickTile(clientX, clientY) {
     for (let vx = 0; vx < N; vx++) {
       const [wx, wy] = viewToWorld(vx, vy);
       const cell = boardState.cells[wy * N + wx];
-      const [sx, sy] = gridToScreen(vx, vy, cell.h * 9);
+      const [sx, sy] = gridToScreen(vx, vy, cell.h * 12);
       const dx = Math.abs(px - sx) / (TILE_W / 2);
       const dy = Math.abs(py - sy) / (TILE_H / 2);
       if (dx + dy <= 1.05 && dx + dy < bestDist) {
@@ -3654,6 +3664,191 @@ function materialColor(id) {
   return "#4d9c69";
 }
 
+
+function glyphKind(id) {
+  if (!id) return "bush";
+  if (id === "stone_lantern") return "lantern";
+  if (id === "tsukubai_basin") return "basin";
+  if (id === "bamboo_fence") return "fence";
+  if (id === "bamboo_spout") return "spout";
+  if (id.includes("inflow") || id.includes("outflow") || id.includes("pipe")) return "pipe";
+  if (id.includes("stepping")) return "flatstone";
+  if (id.includes("moss_ball") || id.includes("moss_island")) return "mossdome";
+  if (id.includes("moss")) return "mossrock";
+  if (id.includes("stone") || id.includes("boulder") || id.includes("rock")) return "rock";
+  if (id.includes("reed") || id.includes("emergent")) return "reed";
+  if (id.includes("iris")) return "iris";
+  if (id.includes("hornwort") || id.includes("submerged")) return "submerged";
+  if (id.includes("duckweed") || id.includes("floating")) return "floating";
+  if (id.includes("driftwood") || id.includes("log")) return "log";
+  if (id.includes("leaves") || id.includes("leaf") || id.includes("litter")) return "leaves";
+  if (id.includes("fern")) return "fern";
+  if (id.includes("willow")) return "willow";
+  if (id.includes("pine")) return "pine";
+  if (id.includes("maple")) return "maple";
+  if (id.includes("vallisneria")) return "ribbon";
+  if (id.includes("rotala") || id.includes("stem")) return "stem";
+  if (id.includes("cryptocoryne") || id.includes("anubias")) return "rosette";
+  if (id.includes("carpet")) return "carpet";
+  return "bush";
+}
+
+// オブジェクトの見た目を種類ごとに描く。g=ctx, (cx, baseY)=足元中心, s=倍率
+function drawObjectGlyph(g, id, cx, baseY, s) {
+  const kind = glyphKind(id);
+  const col = materialColor(id);
+  const X = (dx) => cx + dx * s;
+  const Y = (dy) => baseY + dy * s;
+  const W = (v) => v * s;
+  g.lineWidth = Math.max(1, 1.4 * s);
+  g.strokeStyle = "#141814";
+  const ell = (x, y, rx, ry, fill) => {
+    g.beginPath(); g.ellipse(X(x), Y(y), W(rx), W(ry), 0, 0, Math.PI * 2);
+    if (fill) { g.fillStyle = fill; g.fill(); } g.stroke();
+  };
+  const poly = (pts, fill) => {
+    g.beginPath();
+    pts.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y))));
+    g.closePath();
+    if (fill) { g.fillStyle = fill; g.fill(); } g.stroke();
+  };
+  const line = (x1, y1, x2, y2, stroke, lw) => {
+    g.beginPath(); g.moveTo(X(x1), Y(y1)); g.lineTo(X(x2), Y(y2));
+    g.strokeStyle = stroke; g.lineWidth = Math.max(1, (lw || 1.6) * s); g.stroke();
+  };
+  switch (kind) {
+    case "rock": case "mossrock": {
+      poly([[-15, 0], [-11, -12], [-3, -19], [7, -17], [14, -8], [15, 0]], "#8b928e");
+      poly([[-11, -12], [-3, -19], [2, -10], [-6, -7]], "#a7aea9");
+      if (kind === "mossrock") {
+        ell(-5, -16, 7, 3.4, "#5f9e52"); ell(6, -12, 5, 2.6, "#67a958"); ell(-11, -8, 4, 2.2, "#5f9e52");
+      }
+      break;
+    }
+    case "flatstone": ell(0, -2, 16, 5.5, "#969d99"); ell(-3, -3.5, 9, 3, "#aab0ac"); break;
+    case "mossdome": ell(0, -3, 15, 8, "#5f9e52"); ell(-6, -7, 7, 3.6, "#6cab5e"); ell(6, -6, 5.5, 3, "#67a958"); break;
+    case "reed": {
+      for (const dx of [-11, -5, 1, 7, 12]) line(dx, 0, dx * 0.8, -26 - Math.abs(dx), "#4d9c69", 2.2);
+      ell(1, -29, 2.6, 6, "#7a5230"); ell(-8, -25, 2.2, 5, "#7a5230");
+      break;
+    }
+    case "iris": {
+      for (const dx of [-10, -4, 3, 9]) line(dx, 0, dx * 1.15, -20, "#4d9c69", 2);
+      for (const [dx, dy] of [[-6, -21], [2, -24], [9, -19]]) { ell(dx, dy, 3.4, 4.4, "#8d74c7"); }
+      break;
+    }
+    case "submerged": {
+      for (const dx of [-10, -3, 4, 10]) {
+        g.beginPath(); g.moveTo(X(dx), Y(0));
+        g.quadraticCurveTo(X(dx + 5), Y(-10), X(dx - 2), Y(-19));
+        g.strokeStyle = "#3e8f5f"; g.lineWidth = Math.max(1, 2.4 * s); g.stroke();
+      }
+      break;
+    }
+    case "floating": {
+      for (const [dx, dy, r] of [[-10, -3, 5], [-2, -5, 6], [7, -3, 5], [1, -1, 4.4], [-8, 0, 3.6]]) ell(dx, dy, r, r * 0.55, "#5fae5e");
+      break;
+    }
+    case "log": {
+      g.save(); g.translate(X(0), Y(-6)); g.rotate(-0.16);
+      g.beginPath(); g.ellipse(0, 0, W(17), W(6), 0, 0, Math.PI * 2);
+      g.fillStyle = "#8a6742"; g.fill(); g.stroke();
+      g.beginPath(); g.ellipse(W(13), 0, W(4.4), W(4.6), 0, 0, Math.PI * 2);
+      g.fillStyle = "#c8a878"; g.fill(); g.stroke();
+      g.restore();
+      line(-12, -10, -4, -16, "#8a6742", 3.4);
+      break;
+    }
+    case "leaves": {
+      const leafCols = ["#cf6948", "#b85c38", "#d98a4a", "#a34d2e"];
+      [[-11, -2], [-3, -4], [6, -2], [11, -4], [0, 0], [-7, 1]].forEach(([dx, dy], i) => ell(dx, dy, 4.6, 2.6, leafCols[i % 4]));
+      break;
+    }
+    case "fern": {
+      for (const a of [-0.9, -0.45, 0, 0.45, 0.9]) {
+        g.beginPath(); g.moveTo(X(0), Y(0));
+        g.quadraticCurveTo(X(Math.sin(a) * 10), Y(-14), X(Math.sin(a) * 17), Y(-11 - Math.cos(a) * 6));
+        g.strokeStyle = "#4d9c69"; g.lineWidth = Math.max(1, 2 * s); g.stroke();
+      }
+      break;
+    }
+    case "willow": case "maple": case "pine": case "bush": {
+      line(0, 0, 1, -13, "#6e4f30", 3.6);
+      const canopy = kind === "maple" ? "#cf6948" : kind === "pine" ? "#2f6b3c" : kind === "willow" ? "#5f9e52" : col;
+      ell(-8, -19, 8.5, 6.4, canopy); ell(7, -20, 9, 7, canopy); ell(0, -26, 9.5, 7.4, canopy);
+      if (kind === "pine") { ell(-4, -30, 6.4, 4.6, "#35754a"); ell(5, -31, 5.6, 4.2, "#35754a"); }
+      break;
+    }
+    case "spout": {
+      g.save(); g.translate(X(-4), Y(-14)); g.rotate(0.5);
+      g.fillStyle = "#7fae6d"; g.strokeStyle = "#141814";
+      g.fillRect(W(-13), W(-3.4), W(26), W(6.8)); g.strokeRect(W(-13), W(-3.4), W(26), W(6.8));
+      g.restore();
+      line(6, -6, 6, 0, "#9ec6d4", 2.2);
+      ell(-13, -8, 4.4, 6.4, "#8b928e");
+      break;
+    }
+    case "pipe": {
+      line(-5, 0, -5, -24, "#9ec6d4", 4.6); line(-5, -24, 6, -24, "#9ec6d4", 4.6); line(6, -24, 6, -17, "#9ec6d4", 4.6);
+      ell(6, -12, 2.6, 3.4, "#bfe0ee");
+      break;
+    }
+    case "fence": {
+      for (const dx of [-13, -6.5, 0, 6.5, 13]) { g.fillStyle = "#b08d57"; g.fillRect(X(dx) - W(2.4), Y(-24), W(4.8), W(24)); g.strokeRect(X(dx) - W(2.4), Y(-24), W(4.8), W(24)); }
+      line(-16, -17, 16, -17, "#8a6742", 2.6); line(-16, -7, 16, -7, "#8a6742", 2.6);
+      break;
+    }
+    case "basin": {
+      poly([[-13, -8], [13, -8], [9, 0], [-9, 0]], "#8b928e");
+      ell(0, -8, 13, 3.8, "#a7aea9"); ell(0, -8, 9, 2.4, "#7fb3c8");
+      line(-16, 0, -16, -13, "#7fae6d", 3); line(-16, -13, -9, -13, "#7fae6d", 3);
+      break;
+    }
+    case "lantern": {
+      poly([[-8, 0], [8, 0], [6, -5], [-6, -5]], "#8b928e");
+      g.fillStyle = "#8b928e"; g.fillRect(X(-2.4), Y(-15), W(4.8), W(10)); g.strokeRect(X(-2.4), Y(-15), W(4.8), W(10));
+      g.fillStyle = "#e8d9a0"; g.fillRect(X(-5.4), Y(-23), W(10.8), W(8)); g.strokeRect(X(-5.4), Y(-23), W(10.8), W(8));
+      poly([[-10, -23], [10, -23], [0, -31]], "#767d79");
+      break;
+    }
+    case "ribbon": {
+      for (const dx of [-9, -2, 5, 11]) {
+        g.beginPath(); g.moveTo(X(dx), Y(0));
+        g.quadraticCurveTo(X(dx + 4), Y(-15), X(dx - 3), Y(-28));
+        g.strokeStyle = "#57a773"; g.lineWidth = Math.max(1, 3 * s); g.stroke();
+      }
+      break;
+    }
+    case "stem": {
+      line(0, 0, 1, -26, "#4d9c69", 2);
+      for (let i = 0; i < 5; i++) { const dy = -6 - i * 4.6; ell(-4.4, dy, 3.6, 2.2, "#67a958"); ell(4.8, dy - 2, 3.6, 2.2, "#67a958"); }
+      break;
+    }
+    case "rosette": {
+      for (const a of [-0.8, -0.4, 0, 0.4, 0.8]) {
+        g.beginPath(); g.ellipse(X(Math.sin(a) * 7), Y(-6 - Math.cos(a) * 3), W(7.6), W(3.2), a * 0.7, 0, Math.PI * 2);
+        g.fillStyle = "#3e8f5f"; g.fill(); g.stroke();
+      }
+      break;
+    }
+    case "carpet": ell(0, -2, 16, 5, "#57a773"); ell(-7, -4, 8, 3.2, "#67a958"); ell(8, -4, 7, 3, "#5fae5e"); break;
+    default: ell(0, -8, 13, 9, col); ell(-7, -13, 7, 5, col); break;
+  }
+}
+
+function drawSample(canvasEl, id) {
+  const g = canvasEl.getContext("2d");
+  const w = canvasEl.width, h = canvasEl.height;
+  g.clearRect(0, 0, w, h);
+  const top = currentCartridge === "aquarium-v1" ? "#2d5f78" : currentCartridge === "zen-v1" ? "#cfc9ba" : "#6b6149";
+  g.beginPath();
+  g.moveTo(w / 2, 6); g.lineTo(w - 4, h / 2 + 4); g.lineTo(w / 2, h - 2); g.lineTo(4, h / 2 + 4);
+  g.closePath();
+  g.fillStyle = top; g.fill();
+  g.strokeStyle = "rgba(0,0,0,0.25)"; g.stroke();
+  drawObjectGlyph(g, id, w / 2, h - 8, 0.72);
+}
+
 function render() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -3678,11 +3873,11 @@ function render() {
       if (vy < 0 || vy >= N) continue;
       const [wx, wy] = viewToWorld(vx, vy);
       const cell = boardState.cells[wy * N + wx];
-      const elev = cell.h * 9;
+      const elev = cell.h * 12;
       const [sx, sy] = gridToScreen(vx, vy, elev);
 
       // 側面厚み
-      const baseH = 14 + elev;
+      const baseH = 18 + elev;
       ctx.fillStyle = currentCartridge === "zen-v1" ? "#6d695f" : "#3a352c";
       ctx.beginPath();
       ctx.moveTo(sx - TILE_W / 2, sy);
@@ -3719,36 +3914,24 @@ function render() {
         for (let k = -1; k <= 1; k++) {
           ctx.beginPath();
           if (cell.rake % 2 === 0) {
-            ctx.moveTo(sx - 10, sy + k * 4 - 3);
-            ctx.lineTo(sx + 10, sy + k * 4 + 3);
+            ctx.moveTo(sx - 14, sy + k * 5 - 4);
+            ctx.lineTo(sx + 14, sy + k * 5 + 4);
           } else {
-            ctx.moveTo(sx - 10, sy + k * 4 + 3);
-            ctx.lineTo(sx + 10, sy + k * 4 - 3);
+            ctx.moveTo(sx - 14, sy + k * 5 + 4);
+            ctx.lineTo(sx + 14, sy + k * 5 - 4);
           }
           ctx.stroke();
         }
       }
 
-      // 配置オブジェクト描画
+      // 配置オブジェクト描画（種類ごとに形を描き分け、age で少し育つ）
       if (cell.obj) {
-        const col = materialColor(cell.obj);
-        const radius = 8 + Math.min(4, cell.age / 24);
         ctx.fillStyle = "rgba(0,0,0,0.3)";
         ctx.beginPath();
-        ctx.ellipse(sx, sy + 2, radius * 1.05, radius * 0.55, 0, 0, Math.PI * 2);
+        ctx.ellipse(sx, sy + 3, 15, 7, 0, 0, Math.PI * 2);
         ctx.fill();
-
-        ctx.fillStyle = col;
-        ctx.strokeStyle = "#141814";
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        if (cell.obj.includes("standing") || cell.obj.includes("willow") || cell.obj.includes("pine") || cell.obj.includes("maple_sapling")) {
-          ctx.ellipse(sx, sy - 10, radius * 0.85, radius * 1.45, 0, 0, Math.PI * 2);
-        } else {
-          ctx.arc(sx, sy - 5, radius, 0, Math.PI * 2);
-        }
-        ctx.fill();
-        ctx.stroke();
+        const growthScale = 0.82 + Math.min(0.38, cell.age / 90);
+        drawObjectGlyph(ctx, cell.obj, sx, sy + 4, growthScale);
       }
     }
   }
@@ -3862,7 +4045,15 @@ function renderPalette() {
   pal.innerHTML = "";
   for (const m of spec.materials) {
     const b = document.createElement("button");
-    b.textContent = m.name;
+    const sample = document.createElement("canvas");
+    sample.width = 56;
+    sample.height = 44;
+    sample.className = "sample";
+    b.appendChild(sample);
+    drawSample(sample, m.id);
+    const label = document.createElement("span");
+    label.textContent = m.name;
+    b.appendChild(label);
     b.className = m.id === selectedMaterial ? "active" : "";
     b.onclick = () => {
       selectedMaterial = m.id;
