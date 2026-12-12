@@ -1,0 +1,68 @@
+{
+ "tile_soil": {
+  "source_sheet": "magi-topos-tiles-ground-a.jpg",
+  "w": 252,
+  "h": 127
+ },
+ "tile_gravel": {
+  "source_sheet": "magi-topos-tiles-ground-a.jpg",
+  "w": 252,
+  "h": 127
+ },
+ "tile_grass": {
+  "source_sheet": "magi-topos-tiles-ground-a.jpg",
+  "w": 256,
+  "h": 129
+ },
+ "tile_sand": {
+  "source_sheet": "magi-topos-tiles-ground-a.jpg",
+  "w": 253,
+  "h": 127
+ },
+ "tile_mud": {
+  "source_sheet": "magi-topos-tiles-ground-b.jpg",
+  "w": 252,
+  "h": 127
+ },
+ "tile_moss": {
+  "source_sheet": "magi-topos-tiles-ground-c.jpg",
+  "w": 257,
+  "h": 129
+ },
+ "tile_water_shallow": {
+  "source_sheet": "magi-topos-tiles-water-a.jpg",
+  "w": 325,
+  "h": 171
+ },
+ "tile_water_deep": {
+  "source_sheet": "magi-topos-tiles-water-a.jpg",
+  "w": 326,
+  "h": 174
+ },
+ "tile_water_ripple": {
+  "source_sheet": "magi-topos-tiles-water-b.jpg",
+  "w": 342,
+  "h": 173
+ },
+ "tile_rake_straight": {
+  "source_sheet": "magi-topos-tiles-rake-terrain.jpg",
+  "w": 255,
+  "h": 129
+ },
+ "tile_rake_wave": {
+  "source_sheet": "magi-topos-tiles-rake-terrain.jpg",
+  "w": 254,
+  "h": 129
+ },
+ "tile_rake_circle": {
+  "source_sheet": "magi-topos-tiles-rake-terrain.jpg",
+  "w": 255,
+  "h": 129
+ },
+ "tile_rake_grid": {
+  "source_sheet": "magi-topos-tiles-rake-terrain.jpg",
+  "w": 255,
+  "h": 129
+ },
+ "missing": []
+}
